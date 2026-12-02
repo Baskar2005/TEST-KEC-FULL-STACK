@@ -85,3 +85,26 @@
 //    }
 // }
 // fetchApi();
+
+let express = require('express');
+let cors = require('cors');
+var env = require('dotenv');
+
+env.config({ path: __dirname + '/.env' });
+
+var userRoute = require('./Routing/userRouting');
+var productRoute = require('./Routing/productRouter');
+let database = require('./Config/db');
+var port = process.env.PORT || 5000;
+
+let server = express();
+server.use(cors({ origin: 'http://localhost:5173' }));
+server.use(express.json());
+database();
+
+server.use('/auth', userRoute);
+server.use('/product', productRoute);
+
+server.listen(port, () => {
+    console.log(`Server is running successfully on port ${port}`);
+});

@@ -1,12 +1,14 @@
 let mongoose = require("mongoose");
+
 const connectDB = async () => {
-  await mongoose
-    .connect(process.env.MONGO_URL)
-    .then(() => {
-      console.log("Database connected successfully");
-    })
-    .catch((err) => {
-      console.log("Mongodb error", err);
-    });
+  const mongoUri = process.env.MONGO_URL || process.env.MONGO_URI || "mongodb://localhost:27017/KEC_DB";
+
+  try {
+    await mongoose.connect(mongoUri);
+    console.log("Database connected successfully");
+  } catch (err) {
+    console.log("MongoDB error:", err.message);
+  }
 };
+
 module.exports = connectDB;
